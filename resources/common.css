@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("resources\fonts\jetbrains-mono\Mono-variable.ttf") format("truetype");
+  src: url("resources/fonts/jetbrains-mono/Mono-variable.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
 }
@@ -393,3 +393,4 @@ margin-left: 16px;
   padding-left: 32px;
   display: inline-block;
 }
+

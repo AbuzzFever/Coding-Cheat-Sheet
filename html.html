@@ -1,0 +1,460 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
+    <link href="resources/common.css"  rel="stylesheet">
+    <title>Coding Cheat Sheet</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><h2>Coding Cheat Sheet</h2></a>
+        <nav>
+            <a class="nav-btn" href="html.html">HTML</a>
+            <a class="nav-btn" href="css.html">css</a>
+        </nav>
+    </header>
+
+    <main>
+     <div class="banner">
+         <img src="https://www.ionos.com/digitalguide/fileadmin/DigitalGuide/Teaser/html-tagst.jpg" style="object-position: center 64%;">
+     </div>
+
+     <div class="content">
+        <article class="intro-card">
+            <div class="intro-heading">
+                <div class="intro-icon">
+                    <img src="resources/html/html-icon.svg">
+                </div>
+                <h1>HTML</h1>
+            </div>
+            <p> HTML (HyperText Markup Language) is the structural foundation of the web. It defines what content exists on a page and 
+                how that content is organized, not how it looks. HTML uses elements <span class="mono">&lt;tags&gt;</span> to give meaning to content such as <span class="mono"> &lt;img&gt;, 
+                &lt;link&gt;, &lt;form&gt;, and &lt;table&gt;.</span> A well-written HTML document focuses on semantics, hierarchy, and accessibility, allowing browsers, 
+                search engines, and assistive technologies to understand the page correctly.</p>
+        </article>
+
+        <!-- Topic - Site Navigation -->
+        <section class="articles">
+
+            <!-- #region Article 1 -->
+
+            <!-- Article 1 __ HTML-Links & Navigation -->     
+            <article class="topic-card">
+            <h2>HTML - Links & Navigation</h2>
+            <p>Links are how users move through a website. At the core, the <span class="mono">&lt;a&gt;</span> tag connects pages, sections, or external sites, and the text inside the link should clearly say where it goes. Internal links usually use relative paths, while external links use full URLs.</p>
+            <img src="resources/html/image-1.png">
+            </article>
+
+            <!-- Article 1a __ Site Navigation -->
+            <article class="info-card">
+            <h2>Site Navigation</h2>
+            <p>When links are part of site navigation, they should live inside a <span class="mono">&lt;nav&gt;</span> element. This tells browsers and screen readers that these links are for navigation, not just random content. Using lists inside <span class="mono"> &lt;nav&gt;</span> keeps things structured and predictable.</p>
+            
+            <div class="code">
+                <p>
+                <span class="comment">&lt; !-- Site Navigation structure -- &gt;</span><br><br>
+                <span class="tag">&lt;nav&gt;</span><br>
+
+                <span class="indent tag">&lt;ul&gt;</span><br>
+
+                <span class="indent-2 tag">&lt;li&gt;</span>
+                <span class="tag">&lt;a</span>
+                <span class="attr"> href</span><span class="punct">=</span><span class="value">"#"</span>
+                <span class="tag">&gt;</span>
+                <span class="text">Home</span>
+                <span class="tag">&lt;/a&gt;&lt;/li&gt;</span><br>
+
+                <span class="indent-2 tag">&lt;li&gt;</span>
+                <span class="tag">&lt;a</span>
+                <span class="attr"> href</span><span class="punct">=</span><span class="value">"work.html"</span>
+                <span class="tag">&gt;</span>
+                <span class="text">Work</span>
+                <span class="tag">&lt;/a&gt;&lt;/li&gt;</span><br>
+
+                <span class="indent-2 tag">&lt;li&gt;</span>
+                <span class="tag">&lt;a</span>
+                <span class="attr"> href</span><span class="punct">=</span><span class="value">"contact.html"</span>
+                <span class="tag">&gt;</span>
+                <span class="text">Contact</span>
+                <span class="tag">&lt;/a&gt;&lt;/li&gt;</span><br>
+
+                <span class="indent tag">&lt;/ul&gt;</span><br>
+                <span class="tag">&lt;/nav&gt;</span>
+                </p>
+            </div>
+            </article>
+
+            <!-- Article 1b __ Anchor Links -->
+            <article class="info-card">
+            <h2>Anchor links (same-page navigation)</h2>
+            <p>Links can also jump within the same page using IDs. These anchor links are great for long pages and don’t need JavaScript, just clean IDs and good structure.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- #id should be unique -- &gt;</span><br><br>
+            <span class="tag">&lt;a</span>
+            <span class="attr"> href</span><span class="punct">=</span><span class="value">"#pricing"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">View Pricing</span>
+            <span class="tag">&lt;/a&gt;</span>
+            <br><br>
+
+            <span class="tag">&lt;section</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"pricing"</span>
+            <span class="tag">&gt;</span><br>
+
+            <span class="indent tag">&lt;h2&gt;</span>
+            <span class="text">Pricing</span>
+            <span class="tag">&lt;/h2&gt;</span><br>
+
+            <span class="tag">&lt;/section&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 1c __ Navigation inside cards -->
+            <article class="info-card">
+            <h2>Navigation inside cards</h2>
+            <p>Inside cards or content blocks, links usually belong on headings, not entire paragraphs. This keeps interactions clear and semantic. Good navigation is simple, descriptive, and easy to extend as the site grows.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- anchor tag nested in article heading -- &gt;</span><br><br>
+            <span class="tag">&lt;article</span>
+            <span class="attr"> class</span><span class="punct">=</span><span class="value">"card"</span>
+            <span class="tag">&gt;</span><br>
+
+            <span class="indent tag">&lt;h3&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;a</span>
+            <span class="attr"> href</span><span class="punct">=</span>
+            <span class="value">"blog/design-system.html"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Design Systems</span>
+            <span class="tag">&lt;/a&gt;</span><br>
+
+            <span class="indent tag">&lt;/h3&gt;</span><br>
+
+            <span class="indent tag">&lt;p&gt;</span>
+            <span class="text">
+            A practical guide to building scalable UI systems.
+            </span>
+            <span class="tag">&lt;/p&gt;</span><br>
+
+            <span class="tag">&lt;/article&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- endregion -->
+
+            <!-- #region Article 2 -->
+            
+            <!-- Article 2 __ HTML-Tables & semantic structure -->     
+            <article class="topic-card">
+            <h2>HTML - Semantic table sections</h2>
+            <p>Tables are meant for structured data, not layout. A proper table uses rows, header cells, and data cells to describe relationships clearly. Semantic sections like <span class="mono">&lt;thead&gt;</span> and <span class="mono">&lt;tbody&gt;</span> improve accessibility and maintainability, while attributes like colspan, rowspan, and scope help group and explain data. Clean tables are simple, readable, and focused purely on information.</p>
+            <p>A table is used to display structured data rows (rows x columns).</p>
+            <ul>
+                <li><span class="mono">&lt;th&gt;</span> = header cell (bold+semantic)</li>
+                <li><span class="mono">&lt;td&gt;</span> = data cell</li>
+                <li><span class="mono">&lt;tr&gt;</span> = table row</li>
+            </ul>
+            <img src="https://images.pexels.com/photos/270488/pexels-photo-270488.jpeg" style="max-height: 400;object-fit: cover;">
+            </article>
+
+            <!-- Article 2a __ Spanning rows & columns-->
+            <article class="info-card">
+            <h2>Spanning rows & columns</h2>
+            <p>Some cells can span multiple columns or rows.
+            <br> Use cases - Grouped headers, Summary rows, Pricing tables.</p>
+
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- Basic Table structure -- &gt;</span><br><br>
+            <span class="tag">&lt;table&gt;</span><br>
+
+            <span class="indent tag">&lt;thead&gt;</span><br>
+
+            <span class="indent tag">&lt;tr&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;th</span>
+            <span class="attr"> colspan</span><span class="punct">=</span>
+            <span class="value">"2"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Product</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;th&gt;</span>
+            <span class="text">Price</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;/tr&gt;</span><br>
+
+            <span class="indent tag">&lt;/thead&gt;</span><br>
+
+            <span class="indent tag">&lt;tbody&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;tr&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;td</span>
+            <span class="attr"> rowspan</span><span class="punct">=</span>
+            <span class="value">"2"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Blueberries</span>
+            <span class="tag">&lt;/td&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;td&gt;</span>
+            <span class="text">$4</span>
+            <span class="tag">&lt;/td&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;/tr&gt;</span><br>
+
+            <span class="indent tag">&lt;/tbody&gt;</span><br>
+
+            <span class="tag">&lt;/table&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 2b __ Accessibility Basics -->
+            <article class="info-card">
+            <h2>Accessibility Basics</h2>
+            <p>Accessible tables rely on clear structure rather than visual styling. Using <span class="mono">&lt;th&gt;</span> instead of <span class="mono">&lt;td&gt;</span> for headers allows screen readers to identify labels, while the <span class="mono">scope</span> attribute defines whether a header applies to a row or a column. Adding a <span class="mono">&lt;caption&gt;</span> provides context by describing what the table represents before it is read. Together, these elements ensure that assistive technologies can correctly associate data cells with their corresponding headers, making tables understandable and navigable for all users.</p>
+            <div class="code">
+            <p>
+            <span class="tag">&lt;table&gt;</span><br>
+
+            <span class="indent tag">&lt;caption&gt;</span>
+            <span class="text">Team Members and Experience</span>
+            <span class="tag">&lt;/caption&gt;</span><br>
+
+            <span class="indent tag">&lt;thead&gt;</span><br>
+
+            <span class="indent tag">&lt;tr&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;th</span>
+            <span class="attr"> scope</span><span class="punct">=</span><span class="value">"col"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Name</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;th</span>
+            <span class="attr"> scope</span><span class="punct">=</span><span class="value">"col"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Role</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;th</span>
+            <span class="attr"> scope</span><span class="punct">=</span><span class="value">"col"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Experience</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent tag">&lt;/tr&gt;</span><br>
+            <span class="indent tag">&lt;/thead&gt;</span><br>
+
+            <span class="indent tag">&lt;tbody&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;tr&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;th</span>
+            <span class="attr"> scope</span><span class="punct">=</span><span class="value">"row"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Alex</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;td&gt;</span>
+            <span class="text">Designer</span>
+            <span class="tag">&lt;/td&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;td&gt;</span>
+            <span class="text">3 Years</span>
+            <span class="tag">&lt;/td&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;/tr&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;tr&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;th</span>
+            <span class="attr"> scope</span><span class="punct">=</span><span class="value">"row"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Sam</span>
+            <span class="tag">&lt;/th&gt;</span><br>
+
+            <span class="indent-3 tag">&lt;td</span>
+            <span class="attr"> colspan</span><span class="punct">=</span><span class="value">"2"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Frontend Developer (5 Years)</span>
+            <span class="tag">&lt;/td&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;/tr&gt;</span><br>
+
+            <span class="indent tag">&lt;/tbody&gt;</span><br>
+
+            <span class="tag">&lt;/table&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- endregion -->
+
+            <!-- #region Article 3 -->
+
+            <!-- Article 3 __ HTML-Forms -->     
+            <article class="topic-card">
+            <h2>HTML - Forms</h2>
+            <p>Forms are how users send data to your application. Any login, contact form, search bar, or checkout flow starts with a form. HTML gives you built-in structure, validation, and accessibility for free if you use the right elements. A good form is clear, labeled properly, validates input early, and only asks for what’s necessary. Most backend complexity later depends on how cleanly the form is structured at the HTML level.</p>
+            <img src="resources/html/image-8.png">
+            </article>
+
+            <!-- Article 1a __ Bsic Form Structure -->
+            <article class="info-card">
+            <h2>Basic Form Structure</h2>
+            <p>A form acts as a container that groups user inputs into a single submission. Labels are essential because they tell users and assistive technologies what each input is for. When a label’s for attribute matches an input’s id, clicking the label focuses the input, iamproving usability. Keeping one clear submit button helps users understand exactly how to complete the form.</p>
+            
+
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- Basic form structure -- &gt;</span><br><br>
+
+            <span class="tag">&lt;form&gt;</span><br>
+
+            <span class="indent tag">&lt;label</span>
+            <span class="attr"> for</span><span class="punct">=</span><span class="value">"name"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Name</span>
+            <span class="tag">&lt;/label&gt;</span><br>
+
+            <span class="indent tag">&lt;input</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"name"</span>
+            <span class="attr"> type</span><span class="punct">=</span><span class="value">"text"</span>
+            <span class="tag">&gt;</span><br><br>
+
+            <span class="indent tag">&lt;label</span>
+            <span class="attr"> for</span><span class="punct">=</span><span class="value">"email"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Email</span>
+            <span class="tag">&lt;/label&gt;</span><br>
+
+            <span class="indent tag">&lt;input</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"email"</span>
+            <span class="attr"> type</span><span class="punct">=</span><span class="value">"email"</span>
+            <span class="tag">&gt;</span><br><br>
+
+            <span class="indent tag">&lt;button</span>
+            <span class="attr"> type</span><span class="punct">=</span><span class="value">"submit"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Submit</span>
+            <span class="tag">&lt;/button&gt;</span><br>
+
+            <span class="tag">&lt;/form&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 1b __ Validation & Required Fields -->
+            <article class="info-card">
+            <h2>Validation & Required Fields</h2>
+            <p>HTML provides built-in validation that runs before the form is submitted. The required attribute prevents empty submissions, while attributes like minlength ensure the input meets basic rules such as character count. This reduces user errors and improves data quality without writing any JavaScript. Native validation should always be the first line of defense, with custom logic added only when necessary.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- Validation -- &gt;</span><br><br>
+
+            <span class="tag">&lt;form&gt;</span><br>
+
+            <span class="indent tag">&lt;label</span>
+            <span class="attr"> for</span><span class="punct">=</span><span class="value">"username"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Username</span>
+            <span class="tag">&lt;/label&gt;</span><br>
+
+            <span class="indent tag">&lt;input</span><br>
+
+            <span class="indent-2 attr">id</span><span class="punct">=</span><span class="value">"username"</span><br>
+            <span class="indent-2 attr">type</span><span class="punct">=</span><span class="value">"text"</span><br>
+            <span class="indent-2 attr">required</span><br>
+            <span class="indent-2 attr">minlength</span><span class="punct">=</span><span class="value">"3"</span><br>
+
+            <span class="indent tag">&gt;</span><br><br>
+
+            <span class="indent tag">&lt;button</span>
+            <span class="attr"> type</span><span class="punct">=</span><span class="value">"submit"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Create Account</span>
+            <span class="tag">&lt;/button&gt;</span><br>
+
+            <span class="tag">&lt;/form&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 1c __ Input Types & Form Structure -->
+            <article class="info-card">
+            <h2>Input Types & Form Structure</h2>
+            <p>Different inputs exist for different kinds of data. Textareas are used for longer messages, while select dropdowns are ideal when users must choose from a predefined list. Choosing the correct input type improves clarity, prevents invalid input, and makes forms easier to navigate. Well-structured forms ask only what’s necessary and present options in a way that minimizes cognitive load.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">&lt; !-- Input Types -- &gt;</span><br><br>
+
+            <span class="tag">&lt;form&gt;</span><br>
+
+            <span class="indent tag">&lt;label</span>
+            <span class="attr"> for</span><span class="punct">=</span><span class="value">"message"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Message</span>
+            <span class="tag">&lt;/label&gt;</span><br>
+
+            <span class="indent tag">&lt;textarea</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"message"</span>
+            <span class="tag">&gt;&lt;/textarea&gt;</span><br><br>
+
+            <span class="indent tag">&lt;label</span>
+            <span class="attr"> for</span><span class="punct">=</span><span class="value">"role"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Role</span>
+            <span class="tag">&lt;/label&gt;</span><br>
+
+            <span class="indent tag">&lt;select</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"role"</span>
+            <span class="tag">&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;option&gt;</span>
+            <span class="text">Designer</span>
+            <span class="tag">&lt;/option&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;option&gt;</span>
+            <span class="text">Developer</span>
+            <span class="tag">&lt;/option&gt;</span><br>
+
+            <span class="indent-2 tag">&lt;option&gt;</span>
+            <span class="text">Founder</span>
+            <span class="tag">&lt;/option&gt;</span><br>
+
+            <span class="indent tag">&lt;/select&gt;</span><br><br>
+
+            <span class="indent tag">&lt;button</span>
+            <span class="attr"> type</span><span class="punct">=</span><span class="value">"submit"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">Send</span>
+            <span class="tag">&lt;/button&gt;</span><br>
+
+            <span class="tag">&lt;/form&gt;</span>
+            </p>
+        </div>
+            </article>
+
+            <!-- endregion -->
+
+        </section>
+
+        </div>
+    </main>
+
+</body>
+</html>        
+

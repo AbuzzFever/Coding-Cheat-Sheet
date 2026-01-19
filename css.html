@@ -1,0 +1,319 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,900,700,500,300,400&display=swap" rel="stylesheet">
+    <link href="resources/common.css"  rel="stylesheet">
+    <title>Coding Cheat Sheet</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><h2>Coding Cheat Sheet</h2></a>
+        <nav>
+            <a class="nav-btn" href="html.html">HTML</a>
+            <a class="nav-btn" href="css.html">css</a>
+        </nav>
+    </header>
+
+<main>
+    <div class="banner">
+        <img src="resources/css/css-banner.png">
+    </div>
+
+    <div class="content">
+        <article class="intro-card">
+            <div class="intro-heading">
+                <div class="intro-icon">
+                    <img src="resources/css/css-icon.png">
+                </div>
+                <h1>CSS</h1>
+            </div>
+            <p>CSS is what turns structured HTML into a usable interface. It controls layout, spacing, color, typography, and interaction states. Where HTML defines what something is, CSS defines how it looks and behaves. Good CSS is predictable, reusable, and system-oriented — it relies on layout models (like Flexbox), consistent spacing, and clear visual rules rather than one-off hacks.</p>
+        </article>
+
+        <!-- Topic - Site Navigation -->
+        <section class="articles">
+
+            <!-- #region Article 1 - CSS FlexBox -->
+
+            <!-- Article 1 __ CSS - FlexBox -->     
+            <article class="topic-card">
+            <h2>CSS - FlexBox</h2>
+            <p>Flexbox is a layout system designed to align and distribute items along a single axis at a time — either horizontally or vertically. It’s best used for components, UI blocks, navigation bars, cards, and form layouts. Instead of manually spacing elements with margins, Flexbox lets the browser handle alignment and spacing intelligently.</p>
+            
+
+            <div class="code">
+            <p>
+            <span class="comment">/* How to setup a flex container */</span><br><br>
+
+            <span class="css-selector">.container</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">display</span><span class="punct">:</span>
+            <span class="css-value">flex</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">flex-direction</span><span class="punct">:</span>
+            <span class="css-value">row</span><span class="punct">;</span>
+            <span class="comment"> /* row | column */</span><br>
+
+            <span class="indent css-property">flex-wrap</span><span class="punct">:</span>
+            <span class="css-value">wrap</span><span class="punct">;</span>
+            <span class="comment"> /* nowrap | wrap */</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 1a __ Styling flex items -->
+            <article class="info-card">
+            <h2>Styling flex items</h2>
+            <p>Flexbox handles layout, but visual styling still happens on the items themselves. Once elements are flex items, you can freely style them with borders, background colors, rounded corners, and spacing. This separation is important: layout logic stays on the container, while appearance lives on the items. This makes components easier to reuse and adjust.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">/* styling flex items */</span><br><br>
+
+            <span class="css-selector">.item</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">background-color</span><span class="punct">:</span>
+            <span class="css-value">#1e293b</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">border</span><span class="punct">:</span>
+            <span class="css-value">1px <span class="value">rgba</span>(255, 255, 255, 0.15)</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">border-radius</span><span class="punct">:</span>
+            <span class="css-value">12px</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">padding</span><span class="punct">:</span>
+            <span class="css-value">16px</span><span class="punct">;</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 1b __ Flex Controls -->
+            <article class="info-card">
+            <h2>Flex controls</h2>
+            <p>Flexbox is often used with images inside cards, banners, or media blocks. The container controls alignment, while the image controls how it fits its space. For images that need to fill their container without distortion, the image must stretch to the container’s size and define how it should scale and crop. This pattern is used everywhere: hero banners, thumbnails, and content cards.</p>
+            
+            <div class="code">
+            <p>
+            <span class="tag">&lt;a</span>
+            <span class="attr"> href</span><span class="punct">=</span><span class="value">"#pricing"</span>
+            <span class="tag">&gt;</span>
+            <span class="text">View Pricing</span>
+            <span class="tag">&lt;/a&gt;</span><br><br>
+
+            <span class="tag">&lt;section</span>
+            <span class="attr"> id</span><span class="punct">=</span><span class="value">"pricing"</span>
+            <span class="tag">&gt;</span><br>
+
+            <span class="indent tag">&lt;h2&gt;</span>
+            <span class="text">Pricing</span>
+            <span class="tag">&lt;/h2&gt;</span><br>
+
+            <span class="tag">&lt;/section&gt;</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- endregion -->
+
+            <!-- #region Article 2 - Grid -->
+            
+            <!-- Article 2 __ CSS - Grid-->     
+            <article class="topic-card">
+            <h2>CSS - Grid</h2>
+            <p>CSS Grid is a two-dimensional layout system designed for rows and columns together. While Flexbox is best for components and one-direction layouts, Grid is ideal for page structure, dashboards, galleries, and complex layouts where both horizontal and vertical placement matter. With Grid, you define the layout first, then place elements into that layout intentionally.</p>
+            <img src="https://atyantik.com/wp-content/uploads/2025/03/css-grid.png">
+            </article>
+
+            <!-- Article 2a __ Creating a grid & defining columns/rows -->
+            <article class="info-card">
+            <h2>Creating a grid & defining columns/rows</h2>
+            <p>Grid starts by turning a container into a grid and defining its columns and rows. Unlike Flexbox, Grid lets you explicitly describe the layout using tracks (columns and rows) before content is placed.</p>
+            
+            <div class="code">
+            <p>
+            <span class="comment">/* css grid declaration */</span><br><br>
+
+            <span class="css-selector">.grid</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">display</span><span class="punct">:</span>
+            <span class="css-value">grid</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">grid-template-columns</span><span class="punct">:</span>
+            <span class="value">repeat<span class="comment">(</span><span class="css-value">3, 1fr</span><span class="comment">)</span></span><span class="punct">;</span><br>
+
+            <span class="indent css-property">grid-template-rows</span><span class="punct">:</span>
+            <span class="css-value">auto</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">gap</span><span class="punct">:</span>
+            <span class="css-value">16px</span><span class="punct">;</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 2b __ Responsive grids with minimal effort -->
+            <article class="info-card">
+            <h2>Responsive grids with minimal effort</h2>
+            <p>Accessible tables rely on clear structure rather than visual styling. Using <span class="mono">&lt;th&gt;</span> instead of <span class="mono">&lt;td&gt;</span> for headers allows screen readers to identify labels, while the <span class="mono">scope</span> attribute defines whether a header applies to a row or a column. Adding a <span class="mono">&lt;caption&gt;</span> provides context by describing what the table represents before it is read. Together, these elements ensure that assistive technologies can correctly associate data cells with their corresponding headers, making tables understandable and navigable for all users.</p>
+            
+
+            <div class="code">
+            <p>
+            <span class="css-selector">.grid</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">display</span><span class="punct">:</span>
+            <span class="css-value">grid</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">grid-template-columns</span><span class="punct">:</span>
+            <span class="value">repeat<span class="punct">(</span><span class="css-value">auto-fit, minmax(240px, 1fr)</span><span class="punct">)</span></span><span class="punct">;</span><br>
+
+            <span class="indent css-property">gap</span><span class="punct">:</span>
+            <span class="css-value">16px</span><span class="punct">;</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 2c __ Aligning items & content inside the grid -->
+            <article class="info-card">
+            <h2>Aligning items & content inside the grid</h2>
+            <p>While Grid defines where items live, you often also need control over how items align inside the grid and how the grid itself aligns inside its container. Grid gives you alignment tools at both the container level and the item level, which is something Flexbox cannot do as precisely in two dimensions.</p>
+
+
+            <div class="code">
+            <p>
+            <span class="css-selector">.grid</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">display</span><span class="punct">:</span>
+            <span class="css-value">grid</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">grid-template-columns</span><span class="punct">:</span>
+            <span class="value">repeat<span class="punct">(</span><span class="css-value">3, 1fr</span><span class="punct">)</span></span><span class="punct">;</span><br>
+
+            <span class="indent css-property">height</span><span class="punct">:</span>
+            <span class="css-value">400px</span><span class="punct">;</span><br><br>
+
+            <span class="indent css-property">align-items</span><span class="punct">:</span>
+            <span class="css-value">center</span><span class="punct">;</span>
+            <span class="comment"> /* vertical alignment */</span><br>
+
+            <span class="indent css-property">justify-items</span><span class="punct">:</span>
+            <span class="css-value">center</span><span class="punct">;</span>
+            <span class="comment"> /* horizontal alignment */</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- endregion -->
+
+            <!-- #region Article 3 - CSS - Responsiveness -->
+
+            <!-- Article 3 __ CSS - Responsiveness -->     
+            <article class="topic-card">
+            <h2>CSS - Responsiveness</h2>
+            <p>Responsiveness is the practice of designing layouts that adapt smoothly to different screen sizes, devices, and orientations. Instead of creating separate designs for mobile and desktop, responsive CSS allows a single layout to adjust intelligently using flexible units, layout systems, and media queries. The goal is consistency, usability, and readability across all devices with minimal overrides.</p>
+            <img src="https://kinsta.com/wp-content/uploads/2020/08/media-queries.png" style="max-height: 400px;">
+            </article>
+
+            <!-- Article 3a __ Mobile-first & flexible layouts -->
+            
+            <article class="info-card">
+            <h2>Mobile-first & flexible layouts</h2>
+            <p>Mobile-first design means starting with the smallest screen and scaling up. Instead of fixing widths and heights, layouts rely on flexible units and content-driven sizing. This approach reduces breakpoints, improves performance, and forces you to prioritize essential content. When layouts are flexible by default, responsiveness becomes simpler and more predictable.</p>
+
+            <div class="code">
+            <p>
+            <span class="css-selector">.container</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">max-width</span><span class="punct">:</span>
+            <span class="css-value">1200px</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">width</span><span class="punct">:</span>
+            <span class="css-value">100%</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">padding</span><span class="punct">:</span>
+            <span class="css-value">16px</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">margin</span><span class="punct">:</span>
+            <span class="css-value">0 auto</span><span class="punct">;</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 3b __ Media queries & breakpoints -->
+            <article class="info-card">
+            <h2>Media queries & breakpoints</h2>
+            <p>Media queries allow you to apply CSS conditionally based on screen characteristics, most commonly width. Breakpoints should be introduced only when the layout actually breaks, not based on specific devices. Well-chosen breakpoints adjust spacing, layout direction, or visibility without rewriting entire styles.</p>
+            
+            <div class="code">
+            <p>
+            <span class="css-comment">&lt; !-- Basic form structure -- &gt;</span><br><br>
+            <span class="media">@media</span>
+            <span class="punct">(</span>
+            <span class="css-property">min-width</span><span class="punct">:</span>
+            <span class="css-value">768px</span>
+            <span class="punct">)</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-selector">.layout</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent-2 css-property">display</span><span class="punct">:</span>
+            <span class="css-value">grid</span><span class="punct">;</span><br>
+
+            <span class="indent-2 css-property">grid-template-columns</span><span class="punct">:</span>
+            <span class="value">2fr 1fr</span><span class="punct">;</span><br>
+
+            <span class="indent css-punct">}</span><br>
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- Article 3c __ Responsive images & content scaling -->
+            <article class="info-card">
+            <h2>Responsive images & content scaling</h2>
+            <p>Images and media must scale with their containers to avoid overflow or distortion. Responsive images adjust their size automatically while preserving aspect ratio. Combined with flexible containers, this ensures visuals remain balanced and readable across screen sizes, especially in cards, banners, and galleries.</p>
+            
+            <div class="code">
+            <p>
+            <span class="css-selector">img</span>
+            <span class="punct">{</span><br>
+
+            <span class="indent css-property">max-width</span><span class="punct">:</span>
+            <span class="css-value">100%</span><span class="punct">;</span><br>
+
+            <span class="indent css-property">height</span><span class="punct">:</span>
+            <span class="css-value">auto</span><span class="punct">;</span><br>
+
+            <span class="punct">}</span>
+            </p>
+            </div>
+            </article>
+
+            <!-- endregion -->
+
+        </section>
+
+        </div>
+    </main>
+</body>
+</html>
